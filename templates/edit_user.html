@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل مستخدم{% endblock %}
+
+{% block topbar_title %}
+تعديل مستخدم
+{% endblock %}
+
+{% block content %}
+
+<form method="POST" class="card user-form">
+
+    <div class="form-group">
+
+        <label>اسم المستخدم</label>
+
+        <input
+            type="text"
+            name="name"
+            value="{{ user.username }}"
+            class="form-control"
+            required>
+
+    </div>
+
+    <br>
+
+    <div class="form-group">
+
+        <label>كلمة المرور</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="اتركها فارغة للاحتفاظ بكلمة المرور"
+            class="form-control">
+
+    </div>
+
+    <br>
+
+    <button class="btn btn-primary">
+        حفظ التعديلات
+    </button>
+
+    <a href="{{ url_for('users.list_users') }}"
+       class="btn btn-secondary">
+        رجوع
+    </a>
+
+</form>
+
+{% endblock %}

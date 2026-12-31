@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}تعديل الصفحة{% endblock %}
+{% block topbar_title %}تعديل الصفحة{% endblock %}
+{% block topbar_sub %}{{ page.page_id }}{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <form action="{{ url_for('pages.edit_page', platform_id=page.platform_id, page_id=page.page_id) }}" method="POST">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>المنصة</label>
+        <input type="text" class="form-control" value="{{ page.platform.name if page.platform else page.platform_id }}" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Page ID</label>
+        <input type="text" class="form-control" value="{{ page.page_id }}" disabled>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Access Token</label>
+        <input type="password" name="token" class="form-control" placeholder="اتركه فارغًا للاحتفاظ بالرمز الحالي">
+      </div>
+
+      <div class="form-group"><label>الفرع المرتبط</label><select name="branch_id" class="form-control"><option value="">بدون فرع</option>{% for branch in branches %}<option value="{{ branch.id }}" {% if branch.id == page.branch_id %}selected{% endif %}>{{ branch.address }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-submit">حفظ التعديلات</button>
+      <a href="{{ url_for('pages.list_pages') }}" class="btn btn-ghost">رجوع</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
